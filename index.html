@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAC Government Contracting - Avoid Top 3 Costly Mistakes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': '#002147',
+                        'gold': '#B8860B',
+                        'gold-light': '#D4AF37',
+                        'gold-dark': '#8B6914'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-gentle': 'bounceGentle 2s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            scroll-behavior: smooth;
+        }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #002147 0%, #1a365d 100%); 
+        }
+        .gold-gradient { 
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%); 
+        }
+        .shadow-custom { 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); 
+        }
+        .shadow-gold { 
+            box-shadow: 0 10px 25px -5px rgba(184, 134, 11, 0.3); 
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B8860B, transparent);
+        }
+        .floating-element {
+            animation: bounceGentle 3s ease-in-out infinite;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -10px rgba(184, 134, 11, 0.4);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .mistake-card {
+            border-left: 4px solid #B8860B;
+            transition: all 0.3s ease;
+        }
+        .mistake-card:hover {
+            border-left-width: 8px;
+            transform: translateX(5px);
+        }
+        .insider-tip {
+            background: linear-gradient(135deg, rgba(184, 134, 11, 0.1), rgba(212, 175, 55, 0.1));
+            border: 1px solid rgba(184, 134, 11, 0.2);
+            position: relative;
+        }
+        .insider-tip::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+            font-size: 16px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .feature-icon:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+        .mobile-menu.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+        }
+        .mobile-menu:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            width: 380px;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .chatbot-container.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #002147 0%, #1a365d 100%);
+            color: #ffffff;
+            padding: 1.25rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.25rem;
+            overflow-y: auto;
+            max-height: 350px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 85%;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            word-wrap: break-word;
+            animation: messageSlideIn 0.3s ease-out;
+            position: relative;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
+            color: #002147;
+            align-self: flex-start;
+            margin-right: auto;
+            border-bottom-left-radius: 0.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #002147 0%, #1a365d 100%);
+            color: #ffffff;
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-right-radius: 0.25rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-area {
+            padding: 1.25rem;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-end;
+        }
+
+        .quick-reply-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-reply-button {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #374151;
+            padding: 0.625rem 1rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            border: 1px solid #e2e8f0;
+            font-weight: 500;
+        }
+
+        .quick-reply-button:hover {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .quick-reply-button.selected {
+            background: linear-gradient(135deg, #002147 0%, #1a365d 100%);
+            color: #ffffff;
+            border-color: #002147;
+        }
+
+        .contact-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e2e8f0;
+            resize: none;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .contact-input:focus {
+            outline: none;
+            border-color: #B8860B;
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+        }
+
+        #user-input {
+            min-height: 44px;
+            max-height: 120px;
+            resize: none;
+            font-family: inherit;
+        }
+
+        #send-button, #submit-contact {
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%);
+            color: #ffffff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            white-space: nowrap;
+            font-size: 0.875rem;
+        }
+
+        #send-button:hover, #submit-contact:hover {
+            background: linear-gradient(135deg, #a0740a 0%, #b8860b 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3);
+        }
+
+        .contact-form {
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
+            border-radius: 1rem;
+            width: fit-content;
+            margin-bottom: 1rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #002147;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile responsiveness for chatbot */
+        @media (max-width: 768px) {
+            .chatbot-container {
+                width: calc(100vw - 2rem);
+                max-width: 380px;
+                height: 70vh;
+                max-height: 600px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white sticky top-0 z-40 shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-gold rounded-2xl flex items-center justify-center shadow-gold floating-element">
+                        <span class="text-navy font-bold text-2xl">M</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">MAC Shield of Approval</h1>
+                        <p class="text-gold-light text-sm font-medium">Government Contracting Expert</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#benefits" class="text-white hover:text-gold transition-colors duration-300 font-medium">What You'll Get</a>
+                    <a href="#about" class="text-white hover:text-gold transition-colors duration-300 font-medium">About MAC</a>
+                    <a href="#consultation" class="btn-primary text-navy font-bold px-8 py-3 rounded-xl hover-lift">Get Consultation</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white hover:text-gold transition-colors" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden lg:hidden mt-4 pb-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#benefits" class="text-white hover:text-gold transition-colors duration-300 font-medium py-2">What You'll Get</a>
+                    <a href="#about" class="text-white hover:text-gold transition-colors duration-300 font-medium py-2">About MAC</a>
+                    <a href="#consultation" class="btn-primary text-navy font-bold px-6 py-3 rounded-xl text-center">Get Consultation</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-5xl mx-auto">
+                <div class="animate-fade-in">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                        FREE GUIDE: 
+                        <span class="text-gold-light">Avoid the Top 3</span><br>
+                        Costly Government Contracting Mistakes
+                    </h2>
+                </div>
+                
+                <div class="animate-slide-up">
+                    <p class="text-2xl md:text-3xl mb-8 text-gold-light font-semibold">
+                        From 30 Years Inside the Government Review Process
+                    </p>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 mb-12 glass-effect">
+                        <p class="text-xl mb-6 leading-relaxed">
+                            Are you tired of spending countless hours on government proposals, only to face disqualification or frustrating delays?
+                        </p>
+                        <p class="text-lg leading-relaxed text-gray-100">
+                            After three decades reviewing and approving contracts for various government agencies, I've seen the same critical errors derail countless bids. These aren't just minor oversights; they're fundamental flaws that can cost you millions in lost opportunities.
+                        </p>
+                    </div>
+                    
+                    <!-- Lead Capture Form -->
+                    <div class="bg-white rounded-3xl p-10 shadow-custom max-w-2xl mx-auto animate-slide-up">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-white text-3xl">📖</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-navy mb-2">Get Your FREE Guide + Webinar Access</h3>
+                            <p class="text-gray-600">Instant access to insider secrets that can transform your success rate</p>
+                        </div>
+                        
+                        <form id="lead-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <input type="text" id="name" name="name" placeholder="Your Name" required 
+                                           class="form-input w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-0 text-lg transition-all duration-300">
+                                </div>
+                                <div>
+                                    <input type="email" id="email" name="email" placeholder="Your Email" required 
+                                           class="form-input w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-0 text-lg transition-all duration-300">
+                                </div>
+                            </div>
+                            <div>
+                                <input type="tel" id="phone" name="phone" placeholder="Your Phone (Optional)" 
+                                       class="form-input w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-0 text-lg transition-all duration-300">
+                            </div>
+                            <button type="submit" class="btn-primary w-full text-navy font-bold py-5 px-8 rounded-xl text-xl hover-lift">
+                                <span class="flex items-center justify-center space-x-2">
+                                    <span>📥</span>
+                                    <span>Download FREE Guide + Reserve Webinar Seat</span>
+                                </span>
+                            </button>
+                        </form>
+                        
+                        <div class="mt-6 text-center">
+                            <p class="text-sm text-gray-600 flex items-center justify-center space-x-2">
+                                <span class="text-green-500">🔒</span>
+                                <span>Your information is secure and will never be shared</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <svg class="w-6 h-6 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- What You'll Get Section -->
+    <section id="benefits" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <h3 class="text-4xl md:text-5xl font-bold text-navy mb-12 leading-tight">
+                    This exclusive guide reveals the 
+                    <span class="text-gradient">Top 3 Most Common & Costly Mistakes</span> 
+                    I observed from the government's side, and how you can avoid them to significantly increase your chances of success.
+                </h3>
+                
+                <div class="stats-grid mt-20">
+                    <div class="text-center card-hover">
+                        <div class="feature-icon">
+                            <span>📖</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-navy mb-4">FREE Guide Download</h4>
+                        <p class="text-gray-700 text-lg leading-relaxed">Complete "Top 3 Mistakes" guide with insider insights from 30 years of government experience</p>
+                    </div>
+                    
+                    <div class="text-center card-hover">
+                        <div class="feature-icon">
+                            <span>🎯</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-navy mb-4">Webinar Access</h4>
+                        <p class="text-gray-700 text-lg leading-relaxed">FREE seat to "Mastering Government Submissions" webinar ($1500 value)</p>
+                    </div>
+                    
+                    <div class="text-center card-hover">
+                        <div class="feature-icon">
+                            <span>🚀</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-navy mb-4">Priority Consultation</h4>
+                        <p class="text-gray-700 text-lg leading-relaxed">Get priority access to MAC's personalized consulting services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Webinar Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-navy mb-8">Want to Dive Deeper?</h2>
+                <p class="text-2xl text-gray-700 mb-12 leading-relaxed">
+                    These are just the tip of the iceberg. My 30 years inside the government have revealed countless other strategies and pitfalls that can make or break your contracting success.
+                </p>
+                
+                <div class="bg-gradient-to-r from-navy to-blue-800 text-white p-12 rounded-3xl shadow-custom card-hover">
+                    <div class="w-24 h-24 bg-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-navy text-4xl">🎯</span>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6">Claim Your FREE Seat to Our Exclusive Webinar!</h3>
+                    <p class="text-xl mb-8 leading-relaxed">
+                        As a thank you for downloading this guide, you are automatically registered for a FREE seat to my upcoming webinar presented by VCG:
+                    </p>
+                    <h4 class="text-2xl font-bold text-gold mb-6 leading-relaxed">
+                        "Mastering Government Submissions: Insider Secrets to Avoid Disqualification & Win More Contracts"
+                    </h4>
+                    <div class="bg-gold/20 rounded-2xl p-6 mb-8">
+                        <p class="text-2xl font-bold">
+                            $1500 Value | Only 25 Seats Available!
+                        </p>
+                    </div>
+                    <p class="text-lg opacity-90">
+                        No action needed! Your entry into the free seat give-away is reserved. Keep an eye on your inbox for webinar details and access instructions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About MAC Section -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-navy mb-16">About MAC</h2>
+                <div class="bg-white p-12 rounded-3xl shadow-custom card-hover">
+                    <div class="w-32 h-32 bg-gold rounded-full flex items-center justify-center mx-auto mb-8 shadow-gold">
+                        <span class="text-white text-5xl font-bold">M</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-navy mb-6">MAC Shield of Approval</h3>
+                    <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                        A former government approvals officer with 30+ years of insider experience reviewing and approving contracts for various government agencies.
+                    </p>
+                    <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                        MAC has seen firsthand what makes proposals succeed or fail, and now shares this exclusive knowledge to help contractors avoid costly mistakes and win more government contracts.
+                    </p>
+                    <div class="inline-block bg-gold text-navy px-8 py-4 rounded-2xl font-bold text-xl shadow-gold hover-lift">
+                        contractmac.com
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="consultation" class="py-24 gradient-bg text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-5xl font-bold mb-8">Ready to Transform Your Government Contracting Success?</h2>
+                <p class="text-2xl mb-12 leading-relaxed">
+                    Get your FREE guide today and start avoiding the costly mistakes that disqualify bids.
+                </p>
+                
+                <!-- Lead Capture Form (Duplicate for bottom of page) -->
+                <div class="bg-white rounded-3xl p-10 shadow-custom max-w-2xl mx-auto">
+                    <div class="text-center mb-8">
+                        <div class="w-20 h-20 bg-gold rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-3xl">🚀</span>
+                        </div>
+                        <h3 class="text-3xl font-bold text-navy mb-2">Download Your FREE Guide Now</h3>
+                        <p class="text-gray-600">Start your journey to government contracting success today</p>
+                    </div>
+                    
+                    <form id="lead-form-bottom" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <input type="text" id="name-bottom" name="name" placeholder="Your Name" required 
+                                       class="form-input w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-0 text-lg transition-all duration-300">
+                            </div>
+                            <div>
+                                <input type="email" id="email-bottom" name="email" placeholder="Your Email" required 
+                                       class="form-input w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-0 text-lg transition-all duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <input type="tel" id="phone-bottom" name="phone" placeholder="Your Phone (Optional)" 
+                                   class="form-input w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-gold focus:ring-0 text-lg transition-all duration-300">
+                        </div>
+                        <button type="submit" class="btn-primary w-full text-navy font-bold py-5 px-8 rounded-xl text-xl hover-lift">
+                            <span class="flex items-center justify-center space-x-2">
+                                <span>📥</span>
+                                <span>Get FREE Guide + Webinar Access</span>
+                            </span>
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center">
+                        <p class="text-sm text-gray-600 flex items-center justify-center space-x-2">
+                            <span class="text-green-500">🔒</span>
+                            <span>Your information is secure and will never be shared</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <div class="w-16 h-16 bg-gold rounded-2xl flex items-center justify-center shadow-gold">
+                    <span class="text-navy font-bold text-2xl">M</span>
+                </div>
+                <span class="text-2xl font-bold">MAC Shield of Approval</span>
+            </div>
+            <p class="text-gold-light mb-6 text-lg">Government Contracting Expert</p>
+            <div class="section-divider w-32 mx-auto mb-6"></div>
+            <p class="text-sm text-gray-400">© 2025 MAC Government Contracting. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Container - Hidden by default -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-50 hidden">
+        <div class="chatbot-container" id="chatbot">
+            <div class="chat-header">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center">
+                        <span class="text-navy font-bold text-sm">M</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">MAC's AI Assistant</h3>
+                        <p class="text-xs text-gold-light">Government Contracting Expert</p>
+                    </div>
+                </div>
+                <button id="chatbot-close" class="text-white hover:text-gold transition-colors p-1 rounded-full hover:bg-white/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="chat-body" id="chat-body">
+                <div class="chat-messages" id="chat-messages"></div>
+                
+                <div class="input-area" id="input-area">
+                    <div class="quick-reply-buttons" id="quick-reply-buttons"></div>
+                    <div class="input-container">
+                        <textarea id="user-input" placeholder="Type your message..." rows="1" class="hidden"></textarea>
+                        <button id="send-button" class="hidden">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form hidden" id="contact-form">
+                <h3 class="text-lg font-semibold text-center text-gray-800 mb-2">Request a Consultation</h3>
+                <p class="text-sm text-gray-600 text-center mb-4">Please provide your details, and MAC's team will get in touch.</p>
+                <input type="text" id="contact-name" placeholder="Your Name" class="contact-input">
+                <input type="email" id="contact-email" placeholder="Your Email" class="contact-input">
+                <input type="tel" id="contact-phone" placeholder="Your Phone (Optional)" class="contact-input">
+                <textarea id="contact-message" placeholder="Briefly describe your needs..." rows="3" class="contact-input"></textarea>
+                <button id="submit-contact">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbot-toggle-btn" class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-gold rounded-full shadow-gold hover:shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center">
+        <svg class="w-8 h-8 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+        </svg>
+    </button>
+
+    <script src="chatbot.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
